@@ -1,5 +1,5 @@
 """Execute deterministic plans through a collector without inventing outcomes."""
-from .collectors import Collector, validate_collector_observation
+from .collectors import Collector, CollectorCapabilities, validate_collector_observation
 from .plans import TestPlan
 
 
@@ -12,8 +12,8 @@ def execute_plan(collector: Collector, plan: TestPlan) -> tuple:
     """
     if not isinstance(plan, TestPlan):
         raise ValueError("plan must be a TestPlan")
-    if not isinstance(collector.capabilities, object):
-        raise ValueError("collector must expose capabilities")
+    if not isinstance(collector.capabilities, CollectorCapabilities):
+        raise ValueError("collector capabilities must be CollectorCapabilities")
     observations = []
     opened = False
     try:
