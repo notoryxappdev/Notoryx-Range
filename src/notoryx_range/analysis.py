@@ -47,7 +47,7 @@ def summarize(session: Session) -> Summary:
         delivery_ratio=delivery_ratio,
         latency_median_ms=median(latencies) if latencies else None,
         latency_mean_ms=mean(latencies) if latencies else None,
-        packet_loss_ratio=1.0 - delivery_ratio if sent else 0.0,
+        packet_loss_ratio=(sent - received) / sent if sent else 0.0,
         latency_p95_ms=_percentile(latencies, 0.95),
         latency_min_ms=min(latencies) if latencies else None,
         latency_max_ms=max(latencies) if latencies else None,
