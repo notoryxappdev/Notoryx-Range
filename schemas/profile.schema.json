@@ -31,7 +31,12 @@
   "allOf": [
     {
       "if": { "properties": { "test_type": { "const": "mobile" } }, "required": ["test_type"] },
-      "then": { "required": ["gps_sample_interval_seconds"] }
+      "then": {
+        "required": ["gps_sample_interval_seconds"],
+        "properties": {
+          "gps_sample_interval_seconds": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
     }
   ],
   "additionalProperties": false
