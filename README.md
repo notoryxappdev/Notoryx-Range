@@ -1,40 +1,32 @@
 # NOTORYX RANGE
 
-**Status:** Measurement core, repeatable profiles, deterministic planning, collector contracts, and session JSON interchange in development  
+**Status:** Measurement foundation and comparative analysis in development  
 **Role:** Repeatable field testing and RF/network performance measurement.
 
-## Mission
+RANGE captures repeatable mesh link tests, preserves raw observations, and produces analysis that distinguishes measured values from unavailable telemetry.
 
-Provide a consistent way to test mesh links and devices in the field, capture comparable measurements, and produce reports that explain real-world performance rather than advertised range.
+## Current capabilities
 
-## Capabilities
+- Validated sessions and observations, including failed attempts.
+- Versioned stationary, mobile, and point-to-point profiles.
+- Deterministic test plans and protocol-neutral collector contracts.
+- JSON/CSV/Markdown session interchange and reporting.
+- Direct session comparison when protocol and profile version match.
 
-- Validated session and observation records with raw metadata and failed attempts preserved.
-- Versioned stationary, mobile, and point-to-point test profiles.
-- Deterministic transmission schedules separated from real transport activity.
-- Protocol-neutral collector contracts for future adapters.
-- Analysis and JSON/CSV/Markdown exports based only on captured observations.
-- Validated JSON session import for round-trip archival and exchange.
+## Session comparison
 
-## Milestones
+Use `compare_sessions(baseline, candidate)` to compare delivery ratio and median latency. Delivery change is expressed in percentage points; latency change is candidate minus baseline in milliseconds. Protocol and profile version must match. Device IDs may differ, but the comparison notes that hardware differences can affect results. Missing latency remains unavailable.
 
-- [x] Establish the Python measurement core, validation, schemas, exports, and CI.
-- [x] Add stationary, mobile, and point-to-point reference profiles.
-- [x] Generate deterministic transmission schedules from validated profiles.
-- [x] Define protocol-neutral collector contracts and validate adapter observations.
-- [x] Add validated JSON session import and round-trip preservation.
-- [ ] Implement real MeshCore and Meshtastic collectors.
-- [ ] Add session comparison and route/GPS mapping.
-- [ ] Validate procedures across multiple devices and firmware versions.
-
-## JSON session interchange
-
-Use session_to_json to serialize a validated session and session_from_json (or session_from_dict) to import it. Import reconstructs Observation and Session objects, then runs the same model validation used for newly created records. Unknown fields are rejected rather than silently discarded, timestamps must include timezone information, and failed packet attempts remain present.
+Comparisons are descriptive, not statistical significance tests. Small sample warnings are included, and results should not be interpreted as universal range or device rankings.
 
 ## Measurement integrity
 
-Plans are not transmissions. A collector result is not proof of delivery unless the adapter records a received event. Missing RSSI, SNR, hop, latency, and GPS values remain unavailable. Test fixtures are software-only and do not establish RF performance.
+Plans are not transmissions. Software fixtures are not RF field tests. Missing RSSI, SNR, hop, latency, and GPS values are never imputed. Hardware validation requires real devices and documented test conditions.
 
-## Current state
+## Roadmap
 
-RANGE has a validated measurement core, repeatable profiles, deterministic planning, collector contracts, analysis, exports, and validated JSON session import. Concrete radio adapters, live RF collection, GPS route capture, and field validation remain unimplemented.
+- [x] Measurement core, schemas, profiles, deterministic plans, collector contract, JSON import/export.
+- [x] Session comparison with protocol/profile compatibility checks.
+- [ ] Measurement quality and metadata completeness audits.
+- [ ] Streaming archive import/export.
+- [ ] Real MeshCore and Meshtastic collectors and field validation.
