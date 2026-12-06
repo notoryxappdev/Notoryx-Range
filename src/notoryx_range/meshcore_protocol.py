@@ -10,12 +10,10 @@ def app_start_command(application_name: str = "NOTORYX RANGE") -> bytes:
     if not isinstance(application_name, str):
         raise ValueError("application_name must be a string")
     encoded = application_name.encode("utf-8")
-    if len(encoded) > 248:
-        raise ValueError("application_name is too long for a companion command")
     return b"\x01" + bytes(7) + encoded
 
 
-def device_query_command(protocol_version: int = 3) -> bytes:
+def device_query_command(protocol_version: int = 14) -> bytes:
     if isinstance(protocol_version, bool) or not isinstance(protocol_version, int) or not 0 <= protocol_version <= 255:
         raise ValueError("protocol_version must be an integer from 0 through 255")
     return bytes((0x16, protocol_version))
