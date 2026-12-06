@@ -1,60 +1,43 @@
 # NOTORYX RANGE
 
-**Status:** Measurement core, repeatable profiles, and deterministic planning in development  
+**Status:** Measurement core, repeatable profiles, deterministic planning, and collector contracts in development  
 **Role:** Repeatable field testing and RF/network performance measurement.
 
 ## Mission
 
 Provide a consistent way to test mesh links and devices in the field, capture comparable measurements, and produce reports that explain real-world performance rather than advertised range.
 
-## Design goals
+## Architecture
 
-- Define repeatable test procedures for MeshCore, Meshtastic, and applicable Reticulum transports.
-- Record packet delivery, latency, hop behavior, RSSI/SNR when exposed, retries, and test conditions.
-- Capture device, antenna, firmware, region, frequency, power, and environmental metadata.
-- Support stationary, mobile, and point-to-point test profiles.
-- Export raw observations as well as readable reports.
-- Separate measured results from estimates; never treat one test as universal range.
-
-## Initial architecture
-
-1. **Test profiles:** versioned procedures and acceptance criteria.
-2. **Plans:** deterministic schedules derived from validated profiles.
-3. **Collectors:** protocol-specific data capture with timestamped raw records.
-4. **Session metadata:** hardware, firmware, antenna, configuration, location precision, and environmental notes.
-5. **Analysis:** delivery ratio, latency distributions, link stability, and comparative summaries.
-6. **Reports:** reproducible outputs with methodology and limitations.
+1. **Profiles and plans:** versioned procedures and deterministic schedules.
+2. **Collectors:** protocol adapters implement a shared transport-neutral contract.
+3. **Session metadata:** hardware, firmware, antenna, configuration, location precision, and environmental notes.
+4. **Analysis and reports:** summaries derived only from captured observations.
 
 ## Milestones
 
-- [x] Establish the Python package, CI workflow, and initial session/observation records.
-- [x] Add baseline validation for timestamps, sequence uniqueness, finite measurements, and JSON-safe metadata.
-- [x] Define versioned JSON Schemas for sessions, observations, and test profiles.
-- [x] Calculate delivery/loss ratios and latency/RSSI/SNR/hop summaries without imputing missing telemetry.
-- [x] Preserve failed attempts and session/observation metadata in CSV and JSON exports.
-- [x] Provide editable stationary, mobile, and point-to-point reference profiles with validation.
+- [x] Establish the Python measurement core, validation, schemas, exports, and CI.
+- [x] Add stationary, mobile, and point-to-point reference profiles.
 - [x] Generate deterministic transmission schedules from validated profiles.
-- [ ] Add protocol-specific MeshCore/Meshtastic collectors and live capture.
-- [ ] Add imported-data workflows and session comparison reports.
-- [ ] Add route/GPS capture and mapping exports.
+- [x] Define a protocol-neutral collector contract and validate adapter observations.
+- [ ] Implement real MeshCore and Meshtastic collectors with documented telemetry mapping.
+- [ ] Add imported-data workflows, session comparisons, and route/GPS mapping.
 - [ ] Validate procedures across multiple devices and firmware versions.
 
-## Repeatable profiles and plans
+## Collector contract
 
-RANGE includes editable starting profiles for stationary baseline, mobile route, and point-to-point testing. They define a test type, planned duration, packet interval, target packet count, required metadata, and (for mobile tests) a GPS sampling interval. Defaults are configurable templates, not regulatory standards.
+Future adapters implement the Collector protocol: expose declared capabilities, open a session, transmit a planned sequence, return a validated Observation, and close cleanly. CollectorCapabilities explicitly declares whether RSSI, SNR, hop count, and GPS are available. Unsupported measurements remain absent; adapters must not infer them.
 
-The build_test_plan function validates required metadata and creates an immutable schedule with sequence numbers, timezone-aware scheduled timestamps, and offsets. The schedule is intent only: it does not transmit packets, create observations, or imply successful delivery. A collector must record each actual attempt independently.
+The contract is not a live adapter. No radio is opened and no RF transmission occurs in this package today. The example collector in tests is a software fixture only, not evidence of protocol or hardware compatibility.
 
-## Measurement principles
+## Measurement integrity
 
-Record raw data wherever possible, including failed transmissions and missing observations. Document antenna orientation, height, obstructions, weather, and movement. Compare like with like; do not rank devices from uncontrolled tests.
-
-The analysis layer only summarizes values present in captured records. Missing RSSI, SNR, hop, and latency values remain unavailable; they are never silently replaced with estimates. Automated tests prove software behavior, not real-world RF performance.
+Preserve failed attempts and raw metadata. Keep planned events distinct from attempted transmissions and received packets. Missing RSSI, SNR, hop, latency, and GPS values remain unavailable. Automated tests establish software behavior, not field performance.
 
 ## Integration
 
-RANGE is independently usable. It can later export georeferenced observations to NOTORYX ATLAS and use NOTORYX LAB hardware/firmware records through documented, versioned interfaces.
+RANGE is independently usable. Future versioned exports may connect georeferenced observations to NOTORYX ATLAS and hardware/firmware records to NOTORYX LAB.
 
 ## Current state
 
-The repository contains a working Python measurement foundation, validated reference profiles, deterministic plan generation, and automated unit tests. Protocol hardware adapters, live RF collection, GPS route capture, and real-world field validation are not yet implemented. No device-performance or field-range claims are made.
+RANGE has validated session and observation models, repeatable profiles, deterministic planning, protocol-neutral collector contracts, analysis, and exports. Real protocol adapters, live RF collection, GPS route capture, and field validation remain unimplemented. No device-performance claims are made.
