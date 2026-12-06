@@ -1,6 +1,6 @@
 # NOTORYX RANGE
 
-**Status:** Measurement-core foundation in development  
+**Status:** Measurement core and repeatable profile foundation in development  
 **Role:** Repeatable field testing and RF/network performance measurement.
 
 ## Mission
@@ -28,14 +28,20 @@ Provide a consistent way to test mesh links and devices in the field, capture co
 
 - [x] Establish the Python package, CI workflow, and initial session/observation records.
 - [x] Add baseline validation for timestamps, sequence uniqueness, finite measurements, and JSON-safe metadata.
-- [x] Define versioned session and observation JSON Schemas.
+- [x] Define versioned JSON Schemas for sessions, observations, and test profiles.
 - [x] Calculate delivery/loss ratios and latency/RSSI/SNR/hop summaries without imputing missing telemetry.
 - [x] Preserve failed attempts and session/observation metadata in CSV and JSON exports.
-- [ ] Add repeatable test profiles and profile validation.
-- [ ] Build protocol-specific MeshCore and Meshtastic collectors.
+- [x] Provide editable stationary, mobile, and point-to-point reference profiles with validation.
+- [ ] Add profile-driven test execution and protocol-specific MeshCore/Meshtastic collectors.
 - [ ] Add imported-data workflows and session comparison reports.
 - [ ] Add route/GPS capture and mapping exports.
 - [ ] Validate procedures across multiple devices and firmware versions.
+
+## Repeatable profiles
+
+RANGE includes editable starting profiles for stationary baseline, mobile route, and point-to-point testing. They define a test type, planned duration, packet interval, target packet count, required metadata, and (for mobile tests) a GPS sampling interval. These defaults are configurable templates, not regulatory standards or claims of universal best practice.
+
+Before starting a test, callers can use `validate_profile_metadata` to identify missing required metadata. The function reports missing keys; it does not fabricate values. Mobile profiles require a GPS sample interval, but GPS availability and quality must still be recorded by the collector.
 
 ## Measurement principles
 
@@ -49,4 +55,4 @@ RANGE is independently usable. It can later export georeferenced observations to
 
 ## Current state
 
-The repository contains a working Python foundation and automated unit tests. Protocol hardware adapters, live RF collection, GPS route capture, and real-world field validation are not yet implemented. No device-performance or field-range claims are made.
+The repository contains a working Python measurement foundation, validated reference profiles, and automated unit tests. Protocol hardware adapters, live RF collection, GPS route capture, and real-world field validation are not yet implemented. No device-performance or field-range claims are made.

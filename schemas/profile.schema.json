@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-range/profile-1.0.0.schema.json",
+  "title": "NOTORYX RANGE Test Profile",
+  "description": "A versioned, editable test procedure template. Defaults are not regulatory standards.",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "version",
+    "test_type",
+    "duration_seconds",
+    "packet_interval_seconds",
+    "target_packets",
+    "required_metadata"
+  ],
+  "properties": {
+    "profile_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "test_type": { "enum": ["stationary", "mobile", "point_to_point"] },
+    "duration_seconds": { "type": "integer", "minimum": 1 },
+    "packet_interval_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "target_packets": { "type": "integer", "minimum": 1 },
+    "required_metadata": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "gps_sample_interval_seconds": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "description": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "test_type": { "const": "mobile" } }, "required": ["test_type"] },
+      "then": {
+        "required": ["gps_sample_interval_seconds"],
+        "properties": {
+          "gps_sample_interval_seconds": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}
