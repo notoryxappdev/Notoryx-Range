@@ -18,7 +18,7 @@ def test_parse_standard_channel_message():
 
 def test_parse_v3_channel_message_signed_quarter_db_snr():
     timestamp = 1_700_000_000
-    frame = bytes([0x11, 0xF8, 0, 0, 1, 4, 0]) + timestamp.to_bytes(4, "little") + "hi".encode()
+    frame = bytes([0x11, 0xF8, 0, 0, 1, 4, 0]) + timestamp.to_bytes(4, "little") + b"hi"
     result = parse_channel_message(frame)
     assert result.snr_db == -2.0
     assert result.channel_index == 1
