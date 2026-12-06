@@ -11,6 +11,8 @@ TestType = Literal["stationary", "mobile", "point_to_point"]
 class TestProfile:
     """A procedure template; values are configurable, not regulatory standards."""
 
+    __test__ = False
+
     profile_id: str
     version: str
     test_type: TestType
