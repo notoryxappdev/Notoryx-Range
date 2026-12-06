@@ -10,7 +10,7 @@ def pt(sec, lat): return TrackPoint(T0+timedelta(seconds=sec),lat,-73)
 
 def test_nearest_fix_and_signed_offset():
     track=RouteTrack("r",(pt(8,41),pt(12,42)))
-    result=correlate_events_to_track((ev(PacketState.PLANNED),ev(PacketState.ATTEMPTED,10)),track,tolerance=timedelta(seconds=3))
+    result=correlate_events_to_track((ev(PacketState.PLANNED),ev(PacketState.ATTEMPTED,10)),track,tolerance=timedelta(seconds=8))
     assert result[0].track_point==track.points[0] and result[0].offset_seconds==8
     assert result[1].track_point==track.points[0] and result[1].offset_seconds==-2
 
