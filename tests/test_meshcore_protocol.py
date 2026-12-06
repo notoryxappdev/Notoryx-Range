@@ -11,8 +11,8 @@ def test_app_start_command_uses_reserved_bytes_and_utf8_name():
 
 
 def test_device_query_command_validates_version():
+    assert device_query_command() == b"\x16\x0e"
     assert device_query_command(14) == b"\x16\x0e"
-    assert device_query_command(256) if False else True
     with pytest.raises(ValueError, match="protocol_version"):
         device_query_command(256)
     with pytest.raises(ValueError, match="protocol_version"):
