@@ -1,7 +1,8 @@
 """Line-delimited JSON archives for streaming RANGE sessions."""
+import json
 from collections.abc import Iterable, Iterator
 from .models import Session
-from .serialize import session_from_json, session_to_json
+from .serialize import session_from_json, session_to_dict
 
 
 def iter_sessions_jsonl(source: str | Iterable[str]) -> Iterator[Session]:
@@ -29,10 +30,12 @@ def iter_sessions_jsonl(source: str | Iterable[str]) -> Iterator[Session]:
 
 
 def sessions_to_jsonl(sessions: Iterable[Session]) -> str:
-    """Serialize sessions as deterministic newline-terminated JSONL."""
+    """Serialize sessions as compact, deterministic one-record-per-line JSONL."""
     lines: list[str] = []
     for index, session in enumerate(sessions, start=1):
         if not isinstance(session, Session):
             raise ValueError(f"item {index} must be a Session")
-        lines.append(session_to_json(session).rstrip("\n"))
+        lines.append(json.dumps(
+            session_to_dict(session), sort_keys=True, separators=(",", ":"), allow_nan=False
+        ))
     return "\n".join(lines) + ("\n" if lines else "")

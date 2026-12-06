@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import json
 import pytest
 from notoryx_range.archive import iter_sessions_jsonl, sessions_to_jsonl
 from notoryx_range.models import Observation, Session
@@ -18,6 +19,7 @@ def test_jsonl_round_trip_multiple_sessions():
     assert restored == originals
     assert archive.endswith("\n")
     assert len(archive.splitlines()) == 2
+    assert all(json.loads(line)["session_id"] for line in archive.splitlines())
 
 def test_jsonl_accepts_iterable_lines_and_blank_lines():
     archive = sessions_to_jsonl([sample("s1")])
