@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-range/observation-1.0.0.schema.json",
+  "title": "NOTORYX RANGE Observation",
+  "description": "One attempted transmission. Failed attempts are retained as observations.",
+  "type": "object",
+  "required": ["sequence", "sent_at", "received"],
+  "properties": {
+    "sequence": { "type": "integer", "minimum": 1 },
+    "sent_at": { "type": "string", "format": "date-time" },
+    "received": { "type": "boolean" },
+    "latency_ms": { "type": "number", "minimum": 0 },
+    "rssi_dbm": { "type": "number" },
+    "snr_db": { "type": "number" },
+    "hops": { "type": "integer", "minimum": 0 },
+    "metadata": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "received": { "const": false } }, "required": ["received"] },
+      "then": { "not": { "required": ["latency_ms"] } }
+    }
+  ],
+  "additionalProperties": false
+}
