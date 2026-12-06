@@ -1,7 +1,8 @@
+"""Stable JSON serialization for RANGE sessions."""
 import json
 from dataclasses import asdict
-from datetime import datetime
-from .models import Observation, Session
+from .models import Session
+
 
 def session_to_dict(session: Session) -> dict:
     value = asdict(session)
@@ -12,5 +13,6 @@ def session_to_dict(session: Session) -> dict:
     ]
     return value
 
+
 def session_to_json(session: Session) -> str:
-    return json.dumps(session_to_dict(session), sort_keys=True, indent=2) + "\n"
+    return json.dumps(session_to_dict(session), sort_keys=True, indent=2, allow_nan=False) + "\n"
