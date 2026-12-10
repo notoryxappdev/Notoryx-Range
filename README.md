@@ -10,6 +10,7 @@ RANGE captures repeatable mesh link tests, preserves raw observations, and produ
 - Validated sessions and observations, including failed attempts.
 - Versioned stationary, mobile, and point-to-point profiles.
 - Deterministic test plans and protocol-neutral collector contracts.
+- MeshCore and Meshtastic collectors with acknowledgement tracking (not yet tested on radios; see [docs/collectors.md](docs/collectors.md)).
 - JSON/CSV/Markdown session interchange and reporting.
 - Direct session comparison when protocol and profile version match.
 
@@ -29,4 +30,5 @@ Plans are not transmissions. Software fixtures are not RF field tests. Missing R
 - [x] Session comparison with protocol/profile compatibility checks.
 - [ ] Measurement quality and metadata completeness audits.
 - [ ] Streaming archive import/export.
-- [ ] Real MeshCore and Meshtastic collectors and field validation.
+- [x] MeshCore and Meshtastic collectors with acknowledgement tracking (software only).
+- [ ] Hardware validation of the collectors and field tests.
