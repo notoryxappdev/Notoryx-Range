@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-range/received-packet-1.0.0.schema.json",
+  "title": "NOTORYX RANGE Received Packet",
+  "description": "One packet observed at the receiver. Not an attempted-send observation. Missing telemetry stays null and is never inferred.",
+  "type": "object",
+  "required": ["protocol", "received_at", "payload_base64"],
+  "properties": {
+    "protocol": { "type": "string", "minLength": 1 },
+    "received_at": { "type": "string", "format": "date-time" },
+    "payload_base64": { "type": "string", "contentEncoding": "base64" },
+    "sender_id": { "type": ["integer", "string", "null"] },
+    "packet_id": { "type": ["integer", "string", "null"] },
+    "channel": { "type": ["integer", "null"], "minimum": 0 },
+    "portnum": { "type": ["integer", "string", "null"] },
+    "data_type": { "type": ["integer", "null"], "minimum": 0, "maximum": 65535 },
+    "rssi_dbm": { "type": ["number", "null"] },
+    "snr_db": { "type": ["number", "null"] },
+    "path_length": { "type": ["integer", "null"], "minimum": 0 },
+    "metadata": { "type": "object" }
+  },
+  "additionalProperties": false
+}

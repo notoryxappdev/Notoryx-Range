@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-range/received-capture-1.0.0.schema.json",
+  "title": "NOTORYX RANGE Received Capture",
+  "description": "A versioned bundle of received-packet records from one protocol and source.",
+  "type": "object",
+  "required": ["schema_version", "capture_id", "protocol", "started_at", "source", "adapter_version", "metadata", "packets"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "capture_id": { "type": "string", "minLength": 1 },
+    "protocol": { "type": "string", "minLength": 1 },
+    "started_at": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "minLength": 1 },
+    "adapter_version": { "type": "string", "minLength": 1 },
+    "metadata": { "type": "object" },
+    "packets": {
+      "type": "array",
+      "items": { "$ref": "https://meshmayhem.org/schemas/notoryx-range/received-packet-1.0.0.schema.json" }
+    }
+  },
+  "additionalProperties": false
+}
