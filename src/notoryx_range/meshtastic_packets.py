@@ -37,14 +37,18 @@ def normalize_meshtastic_packet(packet: dict[str, Any], *, received_at: datetime
     decoded = packet.get("decoded") or {}
     if not isinstance(decoded, dict):
         raise ValueError("decoded must be a dictionary when present")
-    data = decoded.get("data") or {}
-    if not isinstance(data, dict):
-        raise ValueError("decoded.data must be a dictionary when present")
-    payload = data.get("payload", b"")
+    if "payload" in decoded:
+        # The meshtastic Python API places payload bytes directly under "decoded".
+        payload = decoded["payload"]
+    else:
+        data = decoded.get("data") or {}
+        if not isinstance(data, dict):
+            raise ValueError("decoded.data must be a dictionary when present")
+        payload = data.get("payload", b"")
     if isinstance(payload, bytearray):
         payload = bytes(payload)
     if not isinstance(payload, bytes):
-        raise ValueError("decoded.data.payload must be bytes when present")
+        raise ValueError("decoded payload must be bytes when present")
     sender_id = packet.get("fromId", packet.get("from"))
     packet_id = packet.get("id")
     portnum = decoded.get("portnum")

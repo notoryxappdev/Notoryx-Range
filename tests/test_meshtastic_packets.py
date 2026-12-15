@@ -41,3 +41,10 @@ def test_rejects_invalid_timestamp_payload_and_nonfinite_telemetry():
         normalize_meshtastic_packet({"decoded": {"data": {"payload": "abc"}}}, received_at=NOW)
     with pytest.raises(ValueError, match="rxSnr"):
         normalize_meshtastic_packet({"rxSnr": float("nan")}, received_at=NOW)
+
+
+def test_python_api_shape_with_payload_directly_under_decoded():
+    packet = {"id": 9, "from": 1, "decoded": {"portnum": "TEXT_MESSAGE_APP", "payload": b"hi"}}
+    assert normalize_meshtastic_packet(packet, received_at=NOW).payload == b"hi"
+    with pytest.raises(ValueError, match="payload"):
+        normalize_meshtastic_packet({"decoded": {"payload": "text"}}, received_at=NOW)
